@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Shatakshi 🧡</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#090604;color:#fff7ef;font-family:Georgia,serif;overflow-x:hidden}
+#intro{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,#57250e,#120804 65%,#050302);transition:opacity 1.2s,visibility 1.2s}
+#intro.hide{opacity:0;visibility:hidden}.intro-inner{padding:25px}.ring{width:145px;height:145px;border:1px solid #ff9b45;border-radius:50%;margin:auto;display:grid;place-items:center;box-shadow:0 0 50px #ff762655;animation:ring 2.5s infinite}.ring span{font-size:55px;animation:beat 1.2s infinite}.intro-inner p{letter-spacing:5px;text-transform:uppercase;color:#ffb36f;font-size:12px}.intro-inner h1{font-size:clamp(35px,9vw,70px);margin:20px 0 30px;color:#ffd1a3}
+.enter{padding:15px 28px;border:0;border-radius:30px;background:#ff9140;color:#241005;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 10px 35px #ff792655}
+@keyframes ring{50%{transform:scale(1.07);box-shadow:0 0 90px #ff762677}}@keyframes beat{50%{transform:scale(1.2)}}
+main{min-height:100vh;background:radial-gradient(circle at 50% 0,#54230d55,transparent 38%),linear-gradient(180deg,#170a05,#080504 70%);position:relative}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0}.content{position:relative;z-index:2;width:min(780px,92%);margin:auto;padding:80px 0 70px;text-align:center}
+.badge{letter-spacing:4px;text-transform:uppercase;font-size:11px;color:#ffae68}.hero h1{font-size:clamp(48px,13vw,100px);line-height:.95;margin:18px 0;color:#ff9947;text-shadow:0 0 35px #ff792644}.hero p{color:#ffd9ba;font-size:20px}
+.countdown{display:flex;justify-content:center;gap:12px;margin:34px auto 55px;flex-wrap:wrap}.time{min-width:75px;padding:15px 10px;border:1px solid #ff9b4544;border-radius:18px;background:#28110799}.time b{display:block;font-size:30px;color:#ffad65}.time span{font-size:10px;text-transform:uppercase;color:#cda486}
+.section{margin:45px 0;padding:30px 22px;border:1px solid #ff9b452c;border-radius:28px;background:#1c0c066b;box-shadow:0 15px 60px #0008}.section h2{color:#ffae68;font-size:28px}.letter{min-height:240px;text-align:left;max-width:620px;margin:auto;font-size:19px;line-height:1.9;color:#ffe6d2}.cursor{border-right:2px solid #ff9b45;animation:blink .7s infinite}@keyframes blink{50%{border-color:transparent}}
+.music{position:fixed;right:18px;top:18px;z-index:10;width:50px;height:50px;border-radius:50%;border:1px solid #ffb06a66;background:#261007dd;color:#ffb06a;font-size:21px;cursor:pointer}
+.reveal{margin-top:20px;padding:16px 28px;border:0;border-radius:30px;background:#ff9140;color:#260e03;font-weight:bold;cursor:pointer}
+#final{display:none;min-height:280px;align-items:center;justify-content:center;flex-direction:column}.final-text{font-size:clamp(35px,9vw,75px);color:#ff9b45;text-shadow:0 0 35px #ff6b3388;animation:pop 1s ease}.final-sub{font-size:19px;color:#ffe0c4}@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.cake{font-size:70px;animation:float 2s infinite}@keyframes float{50%{transform:translateY(-10px)}}
+</style>
+</head>
+<body>
+<div id="intro"><div class="intro-inner"><div class="ring"><span>🧡</span></div><p>A little surprise for</p><h1>Shatakshi</h1><button class="enter" onclick="start()">Open Your Surprise ✨</button></div></div>
+<button class="music" id="music" onclick="toggleMusic()" aria-label="Music">♫</button>
+<main><canvas id="stars"></canvas><div class="content">
+<section class="hero"><div class="badge">30 August • From Rishu</div><h1>Happy Birthday,<br>My Love 🧡</h1><p>Today the world celebrates you. I celebrate having you.</p></section>
+
+<div class="countdown"><div class="time"><b id="d">00</b><span>Days</span></div><div class="time"><b id="h">00</b><span>Hours</span></div><div class="time"><b id="m">00</b><span>Minutes</span></div><div class="time"><b id="s">00</b><span>Seconds</span></div></div>
+
+<section class="section"><h2>A letter, just for you 💌</h2><div class="letter"><span id="typed"></span><span class="cursor">&nbsp;</span></div></section>
+
+<section class="section"><div class="cake">🎂</div><h2>Make a wish, Shatakshi ✨</h2><p style="color:#ffd9bd;line-height:1.7">Close your eyes for a moment. Make your biggest wish. And remember that somewhere, someone is wishing for nothing more than your happiness.</p><button class="reveal" onclick="finalReveal()">One Last Surprise ❤️</button></section>
+
+<section id="final" class="section"><div class="final-text">I Love You, Shatakshi 🧡</div><p class="final-sub">Forever looks beautiful with you.</p><div style="font-size:32px">❤️ 🧡 ❤️</div></section>
+</div></main>
+
+<script>
+const text=`Shatakshi,
+
+I don't know if a website can ever be enough to explain what you mean to me, but I wanted to create a tiny corner of the internet that belongs to you.
+
+You make my days warmer, my smiles easier, and my ordinary moments feel special. I hope this new year of your life brings you every happiness you deserve.
+
+On your birthday, I want you to remember one thing: you are deeply loved, endlessly appreciated, and incredibly special to me.
+
+So here's my little birthday promise — I'll keep cheering for your dreams, celebrating your smiles, and making as many beautiful memories with you as life lets us.
+
+Happy Birthday, my beautiful Shatakshi.
+
+With all my love,
+Rishu 🧡`;
+
+let i=0;
+function type(){if(i<text.length){document.getElementById('typed').textContent+=text[i++];setTimeout(type,text[i-1]==='\n'?350:32)}}
+function start(){document.getElementById('intro').classList.add('hide');type();makeHearts();musicOn=true}
+function target(){let now=new Date(), y=now.getFullYear(), t=new Date(y,7,30,0,0,0);if(now>t)t=new Date(y+1,7,30,0,0,0);return t}
+function countdown(){let x=target()-new Date();let day=86400000;document.getElementById('d').textContent=String(Math.floor(x/day)).padStart(2,'0');x%=day;document.getElementById('h').textContent=String(Math.floor(x/3600000)).padStart(2,'0');x%=3600000;document.getElementById('m').textContent=String(Math.floor(x/60000)).padStart(2,'0');x%=60000;document.getElementById('s').textContent=String(Math.floor(x/1000)).padStart(2,'0')}setInterval(countdown,1000);countdown();
+
+let musicOn=false,ctx,osc,gain;
+function toggleMusic(){if(musicOn){if(gain)gain.gain.setTargetAtTime(0,ctx.currentTime,.15);musicOn=false;document.getElementById('music').textContent='♫'}else{musicOn=true;startMusic();document.getElementById('music').textContent='❚❚'}}
+function startMusic(){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();osc=ctx.createOscillator();gain=ctx.createGain();osc.type='sine';osc.frequency.value=261.63;gain.gain.value=.025;osc.connect(gain).connect(ctx.destination);osc.start();let notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];let n=0;setInterval(()=>{if(musicOn){osc.frequency.setTargetAtTime(notes[n++%notes.length],ctx.currentTime,.08)}},650)}
+function makeHearts(){setInterval(()=>{let e=document.createElement('div');e.textContent=['🧡','❤️','✨'][Math.floor(Math.random()*3)];e.style.cssText=`position:fixed;left:${Math.random()*100}vw;bottom:-30px;font-size:${16+Math.random()*18}px;z-index:1;pointer-events:none;animation:rise ${4+Math.random()*4}s linear forwards`;document.body.appendChild(e);setTimeout(()=>e.remove(),8500)},350)}
+const st=document.getElementById('stars'),c=st.getContext('2d');function resize(){st.width=innerWidth;st.height=innerHeight}resize();addEventListener('resize',resize);let stars=Array.from({length:100},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.5,a:Math.random()}));function draw(){c.clearRect(0,0,st.width,st.height);stars.forEach(q=>{c.globalAlpha=.2+.5*Math.abs(Math.sin(Date.now()/900+q.a*5));c.fillStyle='#ffc48e';c.beginPath();c.arc(q.x*st.width,q.y*st.height,q.r,0,7);c.fill()});requestAnimationFrame(draw)}draw();
+function finalReveal(){let f=document.getElementById('final');f.style.display='flex';for(let j=0;j<45;j++)setTimeout(()=>{let e=document.createElement('div');e.textContent='🧡';e.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:24px;z-index:15;animation:pop .7s`;document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},j*30);f.scrollIntoView({behavior:'smooth'})}
+</script>
+<style>@keyframes rise{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}</style>
+</body>
+</html>
